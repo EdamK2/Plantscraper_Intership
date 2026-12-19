@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plantscraper"
+version = "1.5.0"
+description = "Scrape plant-care text from gardening sites into clean, categorised datasets"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["requests>=2.31", "beautifulsoup4>=4.12"]
+
+[project.optional-dependencies]
+render = ["playwright>=1.40"]
+readability = ["trafilatura>=1.8"]
+all = ["playwright>=1.40", "trafilatura>=1.8"]
+semantic = ["transformers>=4.40", "torch>=2.1"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+plantscraper = "plantscraper.cli:main"
+plantscraper-upgrade = "plantscraper.upgrade:main"
+
+[tool.setuptools]
+packages = ["plantscraper"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

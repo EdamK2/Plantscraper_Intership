@@ -1,0 +1,2 @@
+"""PlantScraper: gardening / plant-care text -> clean, categorised datasets."""
+__version__ = "1.5.0"
